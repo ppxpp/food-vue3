@@ -2,9 +2,8 @@
 import { ref } from 'vue';
 
 const hasLogin = ref(false);
-const isCustomer = ref(false);
 const avatarUrl = "https://pic2.zhimg.com/v2-4931987fac082f24a8ee95e19d1f2df9_r.jpg";
-
+const userName = "小美";
 </script>
 <template>
     <!-- 根容器，撑满屏幕宽度 -->
@@ -13,17 +12,15 @@ const avatarUrl = "https://pic2.zhimg.com/v2-4931987fac082f24a8ee95e19d1f2df9_r.
         <div class="container">
             <!-- 使用align-items-center使容器内元素垂直居中，此时需要指定容器的高度 -->
             <div class="row align-items-center" style="height: 50px;">
-                <div class="col-4 d-flex">
-                    <div>
-                        <router-link to="/" class="header-menu header-nav-item">首页</router-link>
-                    </div>
+                <div class="col-4">
+                    <router-link to="/" class="header-menu">首页</router-link>
                 </div>
                 <!-- 
                     d-flex:让容器的子元素水平布局
                     justify-content-end:让容器的子元素从右开始布局
                  -->
                 <div class="col-6 offset-2 d-flex justify-content-end">
-                    <div v-if="hasLogin" class="d-flex" style="color: var(--menu-text-color);">
+                    <div v-if="!hasLogin" class="d-flex" style="color: var(--menu-text-color);">
                         <div>
                             <router-link to="/login" class="header-menu">登录</router-link>
                         </div>
@@ -36,7 +33,7 @@ const avatarUrl = "https://pic2.zhimg.com/v2-4931987fac082f24a8ee95e19d1f2df9_r.
                         <router-link to="/account" class="header-menu">
                             <div class="d-flex align-items-center">
                                 <img :src="avatarUrl" alt="头像" class="avatar-img rounded-circle"/>
-                                <div style="margin-left: 10px;">用户名</div>
+                                <div style="margin-left: 10px;">{{ userName }}</div>
                             </div>
                         </router-link>
                         <button class="logout-btn">退出</button>
@@ -67,15 +64,9 @@ const avatarUrl = "https://pic2.zhimg.com/v2-4931987fac082f24a8ee95e19d1f2df9_r.
     color: var(--menu-text-color-hover);
 }
 
-.header-nav-item {
-    padding-left: 5px;
-    padding-right: 5px;
-}
-
 .avatar-img {
     width: 35px; 
     height: 35px; 
-    font-size: 10px;
 }
 .logout-btn {
     background: none;

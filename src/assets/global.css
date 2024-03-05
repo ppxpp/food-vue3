@@ -1,12 +1,9 @@
-
-
 :root {
+    /** 项目主题色，用于Header组件背景，选中太文字背景等 */
     --primary-color: #f63440;
-    --secondary-color: #F4F6FA;
-    --info-color: #6D84D1;
-    --success-color: #4BB08D;
-
+    /** 文字菜单的字体颜色 */
     --menu-text-color: #ffffffd0;
+    /** 文字菜单在光标选中时的字体颜色 */
     --menu-text-color-hover: #ffffff;
 }
 
