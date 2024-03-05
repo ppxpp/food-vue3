@@ -24,7 +24,7 @@ const router = createRouter({
             { path: 'store', component: Store },
             { path: 'store/:storeId', component: Goods },
             { path: 'order', component: Order },
-            { path: 'Account', component: Account },
+            { path: 'account', component: Account },
          ]
       },
       { path: '/login', component: Login },

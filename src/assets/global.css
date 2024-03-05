@@ -1,0 +1,22 @@
+
+
+:root {
+    --primary-color: #f63440;
+    --secondary-color: #F4F6FA;
+    --info-color: #6D84D1;
+    --success-color: #4BB08D;
+
+    --menu-text-color: #ffffffd0;
+    --menu-text-color-hover: #ffffff;
+}
+
+body {
+    margin: 0px;
+}
+
+/* 一级页面根容器 */
+.root-1-container {
+    flex-grow: 1; /* 按需填充剩余空间 */
+    min-height: 0; /* 防止flex元素在没有内容时收缩 */
+    overflow-y: auto; /* 如果需要内容可滚动 */
+  }
