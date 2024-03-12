@@ -48,7 +48,7 @@ router.beforeEach((to, from, next) => {
    console.log('toPath = ', to.path);
    const toPath = to.path;
    const hasLogin = true; 
-   const isCustomer = false;
+   const isCustomer = true;
    const isSeller = !isCustomer;
    if (toPath.startsWith('/seller')) {
       if (hasLogin) {
