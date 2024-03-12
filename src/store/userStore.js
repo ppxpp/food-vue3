@@ -7,6 +7,14 @@ export const useUserStore = defineStore('userInfo', {
         username: null,
         avatarUrl: null,
     }),
+    getters: {
+        isLogin(state) {
+            return state.token != undefined && state.token != null && state.token != '';
+        },
+        isCustomer(state) {
+            return state.role != undefined && state.role != null && Number(state.role) == 1;
+        }
+    },
     actions: {
         login(token, role, username, avatarUrl) {
             this.token = token;

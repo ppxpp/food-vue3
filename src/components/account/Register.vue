@@ -135,7 +135,7 @@ async function registerAccount() {
         registerInfo.value.storeName
     );
     if (registerRsp.code != 200) {
-        console.log('register failed. registerRsp = ', registerRsp);
+        // console.log('register failed. registerRsp = ', registerRsp);
         if (registerRsp.msg != undefined && registerRsp.msg != null && registerRsp.msg != '') {
             errorMsg.value.register = registerRsp.msg;
         } else {
@@ -149,7 +149,7 @@ async function registerAccount() {
         registerInfo.value.password,
         registerInfo.value.role
     );
-    console.log('loginRsp = ', loginRsp);
+    // console.log('loginRsp = ', loginRsp);
     if (loginRsp.code != 200) {
         errorMsg.value.register = '注册失败';
         return;
@@ -157,7 +157,7 @@ async function registerAccount() {
     const token = loginRsp.data.token;
     // 执行拉取用户信息操作
     const userInfoRsp = await api.getUserInfo(token);
-    console.log('userInfoRsp = ', userInfoRsp);
+    // console.log('userInfoRsp = ', userInfoRsp);
     if (userInfoRsp.code != 200) {
         errorMsg.value.register = userInfoRsp.msg;
         return;

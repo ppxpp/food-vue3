@@ -54,10 +54,10 @@ const router = createRouter({
 router.beforeEach((to, from, next) => {
    const userStore = useUserStore();
    const toPath = to.path;
-   const hasLogin = userStore.token != null && userStore.token != undefined && userStore.token != ''; 
-   const isCustomer = userStore.role != null && userStore.role != undefined && Number(userStore.role) == 1;
+   const hasLogin = userStore.isLogin;
+   const isCustomer = userStore.isCustomer;
    const isSeller = !isCustomer;
-   console.log('toPath = ', to.path, ', isCustomer = ', isCustomer);
+   console.log('toPath = ', to.path, ', hasLogin = ', hasLogin, ', isCustomer = ', isCustomer);
    if (toPath.startsWith('/seller')) {
       if (hasLogin) {
          if (isSeller) {
