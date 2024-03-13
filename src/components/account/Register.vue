@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import api from '@/api/api.js';
 import { useUserStore } from '@/store/userStore.js';
@@ -20,28 +20,23 @@ const router = useRouter();
 const userStore = useUserStore();
 
 function isUsernameError() {
-    return errorMsg.value.username != undefined && errorMsg.value.username != null && errorMsg.value.username != '';
+    const error = errorMsg.value.username;
+    return error != undefined && error != null && error != '';
 };
 
 function isStoreNameError() {
-    const storeName = errorMsg.value.storeName;
-    return storeName != undefined && storeName != null && storeName != '';
+    const error = errorMsg.value.storeName;
+    return error != undefined && error != null && error != '';
 }
 
 function isPasswordError() {
-    const password = errorMsg.value.password;
-    if (password == undefined || password == null || password == '') {
-        return false;
-    }
-    return password.length >= 6;
+    const error = errorMsg.value.password;
+    return error != undefined && error != null && error != '';
 }
 
 function isPasswordConfirmError() {
-    const passwordConfirm = errorMsg.value.passwordConfirm;
-    if (passwordConfirm == undefined || password == null || password == '') {
-        return false;
-    }
-    return true;
+    const error = errorMsg.value.passwordConfirm;
+    return error != undefined && error != null && error != '';
 }
 
 function isAgreementError() {
@@ -178,9 +173,9 @@ async function registerAccount() {
                         <div class="form-group row">
                             <label class="col-3 col-form-label text-end">账号类型</label>
                             <div class="col-9 d-flex align-items-center ">
-                                <input type="radio" :value="ROLE_CUSTOMER" v-model="registerInfo.role" id="customer" name="userRole" class="custom-control-input">
+                                <input type="radio" :value="ROLE_CUSTOMER" v-model="registerInfo.role" id="customer" class="custom-control-input">
                                 <label class="custom-control-label ms-1" for="customer">顾客</label>
-                                <input type="radio" :value="ROLE_SELLER" v-model="registerInfo.role" id="seller" name="userRole" class="custom-control-input ms-3">
+                                <input type="radio" :value="ROLE_SELLER" v-model="registerInfo.role" id="seller" class="custom-control-input ms-3">
                                 <label class="custom-control-label ms-1" for="seller">商家</label>
                             </div>
                         </div>
@@ -197,7 +192,7 @@ async function registerAccount() {
                             <div class="col-9">
                                 <input @input="handleUserNameChanged" :class="['form-control', isUsernameError() ? 'is-invalid' : '']" id="username"
                                     type="text" v-model="registerInfo.username">
-                                <span class="invalid-feedback" v-show="isUsernameError()">{{ errorMsg.username }}</span>
+                                <span class="invalid-feedback">{{ errorMsg.username }}</span>
                             </div>
                         </div>
                         <!-- 店铺名 -->
@@ -206,7 +201,7 @@ async function registerAccount() {
                             <div class="col-9">
                                 <input @input="handleStoreNameChanged" :class="['form-control', isStoreNameError() ? 'is-invalid' : '']" id="storeName"
                                     type="text" v-model="registerInfo.storeName">
-                                <span class="invalid-feedback" v-show="isStoreNameError()">{{ errorMsg.storeName }}</span>
+                                <span class="invalid-feedback">{{ errorMsg.storeName }}</span>
                             </div>
                         </div>
                         <!-- 密码输入 -->
@@ -215,7 +210,7 @@ async function registerAccount() {
                             <div class="col-9">
                                 <input @input="handlePasswordChanged" :class="['form-control', isPasswordError() ? 'is-invalid' : '']" id="password"
                                     type="password" v-model="registerInfo.password">
-                                <span class="invalid-feedback" v-show="isPasswordError()">{{ errorMsg.password }}</span>
+                                <span class="invalid-feedback">{{ errorMsg.password }}</span>
                                 <span class="form-text">密码最少包含6位字符</span>
                             </div>
                         </div>
@@ -225,7 +220,7 @@ async function registerAccount() {
                             <div class="col-9">
                                 <input @input="handlePasswordConfirmChanged" :class="['form-control', isPasswordConfirmError() ? 'is-invalid' : '']" id="passwordConfirm"
                                     type="password" v-model="registerInfo.passwordConfirm">
-                                <span class="invalid-feedback" v-show="isPasswordConfirmError()">{{ errorMsg.passwordConfirm }}</span>
+                                <span class="invalid-feedback">{{ errorMsg.passwordConfirm }}</span>
                             </div>
                         </div>
                         <!-- 用户协议 -->
