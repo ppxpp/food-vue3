@@ -46,6 +46,11 @@ const router = createRouter({
 
 router.beforeEach((to, from, next) => {
    console.log('toPath = ', to.path);
+   // 暂时屏蔽导航守卫逻辑
+   if (true) {
+      next();
+      return;
+   }
    const toPath = to.path;
    const hasLogin = true; 
    const isCustomer = false;
