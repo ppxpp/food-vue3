@@ -46,6 +46,10 @@ const router = createRouter({
 
 router.beforeEach((to, from, next) => {
    console.log('toPath = ', to.path);
+   if (true) {
+      next();
+      return;
+   }
    const toPath = to.path;
    const hasLogin = true; 
    const isCustomer = true;
