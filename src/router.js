@@ -1,4 +1,5 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
+import { useUserStore } from '@/store/userStore';
 
 import Login from '@/components/account/Login.vue';
 import Register from '@/components/account/Register.vue';
@@ -12,6 +13,12 @@ import StoreManage from '@/components/seller/StoreManage.vue';
 import SpecManage from '@/components/seller/SpecManage.vue';
 import GoodsManage from '@/components/seller/GoodsManage.vue';
 import OrderMange from '@/components/seller/OrderManage.vue';
+
+/**
+ * 如果在这里直接引入useUserStore会报错，这与pinia的注册时机相关
+ * 参考：https://pinia.vuejs.org/core-concepts/outside-component-usage.html
+ */
+// const userStore = useUserStore();
 
 const router = createRouter({
     history: createWebHashHistory(),
@@ -45,16 +52,12 @@ const router = createRouter({
 });
 
 router.beforeEach((to, from, next) => {
-   console.log('toPath = ', to.path);
-   // 暂时屏蔽路由守卫逻辑
-   if (true) {
-      next();
-      return;
-   }
+   const userStore = useUserStore();
    const toPath = to.path;
-   const hasLogin = true; 
-   const isCustomer = true;
+   const hasLogin = userStore.isLogin;
+   const isCustomer = userStore.isCustomer;
    const isSeller = !isCustomer;
+   console.log('toPath = ', to.path, ', hasLogin = ', hasLogin, ', isCustomer = ', isCustomer);
    if (toPath.startsWith('/seller')) {
       if (hasLogin) {
          if (isSeller) {
@@ -78,6 +81,8 @@ router.beforeEach((to, from, next) => {
          } else {
             next('/seller');
          }
+      } else {
+         next('/login');
       }
    } else {
       // 顾客页面

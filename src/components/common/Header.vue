@@ -1,9 +1,19 @@
 <script setup>
-import { ref } from 'vue';
+import { computed } from 'vue';
+import { useRouter } from 'vue-router';
+import { useUserStore } from '@/store/userStore';
 
-const hasLogin = ref(false);
-const avatarUrl = "https://pic2.zhimg.com/v2-4931987fac082f24a8ee95e19d1f2df9_r.jpg";
-const userName = "小美";
+const router = useRouter();
+const userStore = useUserStore();
+const hasLogin =  computed(() => userStore.isLogin);
+const avatarUrl = computed(() => userStore.avatarUrl);
+const userName = computed(() => userStore.username);
+
+function logout() {
+    userStore.logout();
+    router.go(0);
+}
+
 </script>
 <template>
     <!-- 根容器，撑满屏幕宽度 -->
@@ -33,10 +43,10 @@ const userName = "小美";
                         <router-link to="/account" class="header-menu">
                             <div class="d-flex align-items-center">
                                 <img :src="avatarUrl" alt="头像" class="avatar-img rounded-circle"/>
-                                <div style="margin-left: 10px;">{{ userName }}</div>
+                                <div class="ms-2 text-truncate" style="max-width: 100px;">{{ userName }}</div>
                             </div>
                         </router-link>
-                        <button class="logout-btn">退出</button>
+                        <button @click.prevent="logout" class="logout-btn">退出</button>
                     </div>
                 </div>
             </div>

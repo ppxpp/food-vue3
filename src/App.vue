@@ -1,10 +1,12 @@
 <script setup>
 import Header from '@/components/common/Header.vue';
+import Breakpoint from '@/components/common/BreakPoint.vue';
 
 </script>
 
 <template>
   <div class="parent-container" style="background-color: #ffffffd0;">
+    <Breakpoint></Breakpoint>
     <Header></Header>
     <router-view></router-view>
   </div>
