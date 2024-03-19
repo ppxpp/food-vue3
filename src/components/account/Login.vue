@@ -128,7 +128,7 @@ async function login() {
     <div class="root-1-container page-bg">
         <div class="container">
             <div class="row justify-content-end" style="margin-top: 50px;">
-                <div class="col-lg-6 col-xl-5 col-md-8 col-sm-12 p-4 rounded-1 login-panel">
+                <div class="col-lg-6 col-xl-5 col-md-8 col-sm-12 p-4 rounded-1 bg-white ">
                     <!-- 面板顶部不同用户类型的切换tab -->
                     <ul class="nav nav-tabs nav-justified">
                         <li class="nav-item">
@@ -188,11 +188,6 @@ async function login() {
     background-size: cover;
 }
 
-.login-panel {
-    background-color: white;
-    border-radius: 3px;
-    padding: 5px;
-}
 /* 设置登录面板切换用户角色tab的样式 */
 .nav-link.active {
   color: var(--primary-color-fade);
