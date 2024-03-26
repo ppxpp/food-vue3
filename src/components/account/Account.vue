@@ -14,12 +14,13 @@ const isUpdatingAvatar = ref(false);
 const isEditingUsername = ref(false);
 // 是否正在更新用户名
 const isUpdatingUsername = ref(false);
+// 用户名
 const username = ref(userStore.username);
 
 // 存储头像裁剪动作的状态
 const cropState = ref({
     imageFile: null, // 待裁剪的图片文件
-    showCrop: false,  // 是否显示裁剪框
+    showCropper: false,  // 是否显示裁剪框
     onCancel: null,   // 处理用户取消裁剪的回调函数
     onConfirm: null,  // 处理用户确认裁剪的回调函数
     // croppedData: null,// 裁剪后的图片数据，为blob类型
@@ -89,11 +90,11 @@ async function changeUsername() {
         <!-- 头像编辑 -->
         <div class="d-flex align-items-center ">
             <div style="width: 60px;" class="text-end fw-bold ">头像</div>
-            <div style="width: 100px; height: 100px;" class="ms-4 d-inline-block">
+            <div style="width: 100px; height: 100px;" class="ms-4">
                 <img class="avatar w-100 h-100" :src="userStore.avatarUrl" alt="用户头像">
                 <div v-if="isUpdatingAvatar" style="top:-100%"
-                    class="position-relative start-0 d-flex align-items-center justify-content-center w-100 h-100">
-                    <div class="spinner-border avatar-loading"></div>
+                    class="position-relative d-flex start-0 align-items-center justify-content-center w-100 h-100">
+                    <span class="spinner-border"></span>
                 </div>
             </div>
             <img v-if="!isUpdatingAvatar" :src="IcEdit" class="icon_edit ms-4" @click="chooseImageFile">
@@ -101,18 +102,17 @@ async function changeUsername() {
                 @change="onImageFileSelected" />
         </div>
         <!-- 用户名编辑 -->
-        <div class="mt-5 d-flex align-items-center ">
+        <div class="mt-5 d-flex align-items-center">
             <div style="width: 60px;" class="text-end fw-bold">用户名</div>
             <div v-if="!isEditingUsername" class="ms-4 d-flex align-items-center ">
                 <div class="fs-4">{{ userStore.username }}</div>
-                <img v-if="!isUpdatingAvatar" :src="IcEdit" class="icon_edit ms-4" @click="isEditingUsername = true">
+                <img v-if="!isUpdatingUsername" :src="IcEdit" class="icon_edit ms-4" @click="isEditingUsername = true">
             </div>
             <div v-else class="ms-4 d-flex align-items-center">
                 <input type="text" class="form-control" v-model="username" :disabled="isUpdatingUsername" />
                 <button @click="changeUsername" class="primary-button ms-3 pt-1 pb-1 text-nowrap"
                     style="font-size: 14px; width:70px">
-                    <span v-show="isUpdatingUsername" class="spinner-border spinner-border-sm" role="status"
-                        aria-hidden="true"></span>
+                    <span v-show="isUpdatingUsername" class="spinner-border"></span>
                     {{ isUpdatingUsername ? '' : '确认' }}
                 </button>
                 <button class="negetive-button ms-2 ps-2 pe-2 pt-1 pb-1 text-nowrap" style="font-size: 14px;"

@@ -23,7 +23,7 @@ const userStore = useUserStore();
 // 存储头像裁剪动作的状态
 const cropState = ref({
     imageFile: null, // 待裁剪的图片文件
-    showCrop: false,  // 是否显示裁剪框
+    showCropper: false,  // 是否显示裁剪框
     onCancel: null,   // 处理用户取消裁剪的回调函数
     onConfirm: null,  // 处理用户确认裁剪的回调函数
     croppedData: null,// 裁剪后的图片数据，为blob类型
@@ -198,7 +198,7 @@ async function registerAccount() {
     router.replace(registerInfo.value.role == ROLE_CUSTOMER ? '/' : '/seller');
 }
 
-// 出发选择头像图片文件
+// 触发选择头像图片文件
 function chooseImageFile() {
     errorMsg.value.avatar = '';
     chooseImageInput.value.click();
@@ -249,7 +249,7 @@ function onImageFileSelected(e) {
                                 <img :src="registerInfo.avatarUrl" alt="用户头像" class="avatar-img"
                                     @click="chooseImageFile">
                                 <!-- input标签设置为不可见 -->
-                                <input :class="['visually-hidden', 'form-control', isAvatarError() ? 'is-invalid' : '']"
+                                <input :class="['invisible', 'form-control', isAvatarError() ? 'is-invalid' : '']"
                                     ref="chooseImageInput" type="file" accept="image/*" @change="onImageFileSelected" />
                                 <span class="invalid-feedback">{{ errorMsg.avatar }}</span>
                             </div>

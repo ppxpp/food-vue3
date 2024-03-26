@@ -77,5 +77,6 @@ a.no-underline {
     display: flex;
     align-items: center;
     justify-content: center;
-    /* z-index: 99; */
+    background-color: #00000020;
+    z-index: 99;
 }
