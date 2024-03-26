@@ -40,6 +40,18 @@ body {
     color: var(--primary-color);
 }
 
+.negetive-button {
+    background-color: #00000015;
+    color: #000000c0;
+    border-radius: 3px;
+    border-style: none;
+}
+
+.negetive-button:hover {
+    background-color: #00000020;
+    color: #000000e0;
+}
+
 /* 定义全局的复选框样式 */
 input[type="checkbox"] {
     accent-color: var(--primary-color-fade);
@@ -53,4 +65,17 @@ input[type="radio"] {
 /* 设置a标签无下划线的样式 */
 a.no-underline {
     text-decoration: none;
+}
+
+/** 模态弹窗根容器 */
+.modal-container  {
+    position: fixed;
+    height: 100%;
+    width: 100%;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* z-index: 99; */
 }
