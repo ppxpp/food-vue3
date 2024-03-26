@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { useUserStore } from '@/store/userStore';
 
 // 创建axios实例
 const axiosInstance = axios.create({
@@ -10,11 +11,11 @@ const axiosInstance = axios.create({
 axiosInstance.interceptors.request.use(
     config => {
         // 在发送请求之前做一些处理，例如添加认证信息、设置请求头等
-        // const userStore = useUserStore();
-        // const token = userStore.token;
-        // if (typeof token === 'string' && token.length > 0) {
-        //     config.headers.token = token;
-        // }
+        const userStore = useUserStore();
+        const token = userStore.token;
+        if (typeof token === 'string' && token.length > 0) {
+            config.headers.token = token;
+        }
         return config;
     },
     error => {
@@ -61,6 +62,28 @@ const api = {
             headers: {
                 'Content-Type': 'application/json',
                 'token': token,
+            }
+        });
+        return response.data;
+    },
+
+    /**
+     * 
+     * @param {*} username 账号名称（登录时使用）
+     * @param {*} avatarUrl 账号头像链接
+     * @returns 
+     */
+    async editUserInfo(username, avatarUrl) {
+        const formData = new FormData();
+        if (username != null && username != '') {
+            formData.append('name', username);
+        }
+        if (avatarUrl != null && avatarUrl != '') {
+            formData.append('imagePath', avatarUrl);
+        }
+        const response = await axiosInstance.put('/order-account/edit', formData, {
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
             }
         });
         return response.data;

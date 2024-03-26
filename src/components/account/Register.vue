@@ -215,7 +215,6 @@ function onImageFileSelected(e) {
         chooseImageInput.value.value = null;
     }
     cropState.value.onConfirm = (data) => {
-        console.log("data = ", data);
         cropState.value.croppedData = data;
         cropState.value.imageFile = null;
         cropState.value.showCropper = false;

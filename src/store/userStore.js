@@ -28,6 +28,12 @@ export const useUserStore = defineStore('userInfo', {
             this.username = null;
             this.avatarUrl = null;
         },
+        updateAvatarUrl(avatarUrl) {
+            this.avatarUrl = avatarUrl;
+        },
+        updateUsername(username) {
+            this.username = username;
+        },
     },
     persist: {
         storage: window.localStorage, 
