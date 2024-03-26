@@ -65,6 +65,23 @@ const api = {
         });
         return response.data;
     },
+
+    async uploadFile(file) {
+        // 文件服务器地址
+        const fileHost = 'http://139.199.220.137:7013';
+        const formData = new FormData();
+        formData.append('file', file);
+        const rsp = await axiosInstance.post('/order-account/upload', formData, {
+        headers: {
+            'Content-Type': 'multipart/form-data'
+        }
+        });
+        // console.log('上传结果', rsp.data);
+        if (rsp.data.code == 200) {
+            return fileHost + rsp.data.data;
+        }
+        return null;
+    }
 };
 
 export default api;

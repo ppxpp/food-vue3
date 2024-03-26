@@ -3,21 +3,39 @@ import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import api from '@/api/api.js';
 import { useUserStore } from '@/store/userStore.js';
+import { v4 as uuidv4 } from 'uuid';
+import Cropper from '@/components/common/Cropper.vue'
+import defaultAvatar from '@/assets/svg/default_avatar.svg'
 
- // 1顾客，2商户
+// 1顾客，2商户
 const ROLE_CUSTOMER = 1;
 const ROLE_SELLER = 2;
-// 用户头像链接
-const avatarUrl = "https://k.sinaimg.cn/n/sinakd20117/192/w1696h1696/20240131/18a2-217bb41ed7b46a871887fc356763cfd9.jpg/w700d1q75cms.jpg";
-
+// 存储用户注册信息
 const registerInfo = ref({
     'agreement': false,
     'role': ROLE_CUSTOMER,
-    'avatarUrl': avatarUrl,
+    'avatarUrl': defaultAvatar,
 });
 const errorMsg = ref({});
 const router = useRouter();
 const userStore = useUserStore();
+
+// 存储头像裁剪动作的状态
+const cropState = ref({
+    imageFile: null, // 待裁剪的图片文件
+    showCrop: false,  // 是否显示裁剪框
+    onCancel: null,   // 处理用户取消裁剪的回调函数
+    onConfirm: null,  // 处理用户确认裁剪的回调函数
+    croppedData: null,// 裁剪后的图片数据，为blob类型
+});
+
+// 引用页面中选择头像图片文件的file控件
+const chooseImageInput = ref(null);
+
+function isAvatarError() {
+    const error = errorMsg.value.avatar;
+    return error != undefined && error != null && error != '';
+};
 
 function isUsernameError() {
     const error = errorMsg.value.username;
@@ -122,11 +140,29 @@ async function registerAccount() {
         return;
     }
     errorMsg.value.register = null;
+    // 上传头像
+    // 检查是否选取过头像
+    const croppedData = cropState.value.croppedData;
+    if (croppedData == null || croppedData == undefined) {
+        errorMsg.value.avatar = "请上传头像";
+        return false;
+    }
+    // 上传裁剪后的头像数据
+    // 使用uuid来生成唯一的文件名
+    const croppedFile = new File([croppedData], 'avatar_' + uuidv4() + '.jpg');
+    const imageUrl = await api.uploadFile(croppedFile);
+    if (imageUrl == null) {
+        // 上传头像失败
+        errorMsg.value.avatar = '头像上传失败';
+        return;
+    }
+    registerInfo.value.avatarUrl = imageUrl;
+    // 注册账号
     const registerRsp = await api.register(
-        registerInfo.value.username, 
-        registerInfo.value.password, 
-        registerInfo.value.avatarUrl, 
-        registerInfo.value.role, 
+        registerInfo.value.username,
+        registerInfo.value.password,
+        registerInfo.value.avatarUrl,
+        registerInfo.value.role,
         registerInfo.value.storeName
     );
     if (registerRsp.code != 200) {
@@ -140,7 +176,7 @@ async function registerAccount() {
     }
     // 执行登录操作
     const loginRsp = await api.login(
-        registerInfo.value.username, 
+        registerInfo.value.username,
         registerInfo.value.password,
         registerInfo.value.role
     );
@@ -162,6 +198,32 @@ async function registerAccount() {
     router.replace(registerInfo.value.role == ROLE_CUSTOMER ? '/' : '/seller');
 }
 
+// 出发选择头像图片文件
+function chooseImageFile() {
+    errorMsg.value.avatar = '';
+    chooseImageInput.value.click();
+}
+
+// 当选择头像图片文件后触发
+function onImageFileSelected(e) {
+    const file = e.target.files[0]; // 获取用户选择的文件
+    cropState.value.imageFile = file;
+    cropState.value.showCropper = true;
+    cropState.value.onCancel = () => {
+        cropState.value.imageFile = null;
+        cropState.value.showCropper = false;
+        chooseImageInput.value.value = null;
+    }
+    cropState.value.onConfirm = (data) => {
+        console.log("data = ", data);
+        cropState.value.croppedData = data;
+        cropState.value.imageFile = null;
+        cropState.value.showCropper = false;
+        chooseImageInput.value.value = null;
+        registerInfo.value.avatarUrl = URL.createObjectURL(data);
+    }
+}
+
 </script>
 <template>
     <div class="root-1-container page-bg">
@@ -173,9 +235,11 @@ async function registerAccount() {
                         <div class="form-group row">
                             <label class="col-3 col-form-label text-end">账号类型</label>
                             <div class="col-9 d-flex align-items-center ">
-                                <input type="radio" :value="ROLE_CUSTOMER" v-model="registerInfo.role" id="customer" class="custom-control-input">
+                                <input type="radio" :value="ROLE_CUSTOMER" v-model="registerInfo.role" id="customer"
+                                    class="custom-control-input">
                                 <label class="custom-control-label ms-1" for="customer">顾客</label>
-                                <input type="radio" :value="ROLE_SELLER" v-model="registerInfo.role" id="seller" class="custom-control-input ms-3">
+                                <input type="radio" :value="ROLE_SELLER" v-model="registerInfo.role" id="seller"
+                                    class="custom-control-input ms-3">
                                 <label class="custom-control-label ms-1" for="seller">商家</label>
                             </div>
                         </div>
@@ -183,14 +247,20 @@ async function registerAccount() {
                         <div class="form-group row mt-3">
                             <label class="col-3 col-form-label text-end" for="username">头像</label>
                             <div class="col-9">
-                                <img class="avatar-img" :src="registerInfo.avatarUrl" />
+                                <img :src="registerInfo.avatarUrl" alt="用户头像" class="avatar-img"
+                                    @click="chooseImageFile">
+                                <!-- input标签设置为不可见 -->
+                                <input :class="['visually-hidden', 'form-control', isAvatarError() ? 'is-invalid' : '']"
+                                    ref="chooseImageInput" type="file" accept="image/*" @change="onImageFileSelected" />
+                                <span class="invalid-feedback">{{ errorMsg.avatar }}</span>
                             </div>
                         </div>
                         <!-- 用户名 -->
                         <div class="form-group row mt-3">
                             <label class="col-3 col-form-label text-end" for="username">用户名</label>
                             <div class="col-9">
-                                <input @input="handleUserNameChanged" :class="['form-control', isUsernameError() ? 'is-invalid' : '']" id="username"
+                                <input @input="handleUserNameChanged"
+                                    :class="['form-control', isUsernameError() ? 'is-invalid' : '']" id="username"
                                     type="text" v-model="registerInfo.username">
                                 <span class="invalid-feedback">{{ errorMsg.username }}</span>
                             </div>
@@ -199,7 +269,8 @@ async function registerAccount() {
                         <div class="form-group row mt-3" v-if="registerInfo.role == ROLE_SELLER">
                             <label class="col-3 col-form-label text-end" for="storeName">店铺名</label>
                             <div class="col-9">
-                                <input @input="handleStoreNameChanged" :class="['form-control', isStoreNameError() ? 'is-invalid' : '']" id="storeName"
+                                <input @input="handleStoreNameChanged"
+                                    :class="['form-control', isStoreNameError() ? 'is-invalid' : '']" id="storeName"
                                     type="text" v-model="registerInfo.storeName">
                                 <span class="invalid-feedback">{{ errorMsg.storeName }}</span>
                             </div>
@@ -208,7 +279,8 @@ async function registerAccount() {
                         <div class="form-group row mt-3">
                             <label class="col-3 col-form-label text-end" for="password">密码</label>
                             <div class="col-9">
-                                <input @input="handlePasswordChanged" :class="['form-control', isPasswordError() ? 'is-invalid' : '']" id="password"
+                                <input @input="handlePasswordChanged"
+                                    :class="['form-control', isPasswordError() ? 'is-invalid' : '']" id="password"
                                     type="password" v-model="registerInfo.password">
                                 <span class="invalid-feedback">{{ errorMsg.password }}</span>
                                 <span class="form-text">密码最少包含6位字符</span>
@@ -218,18 +290,22 @@ async function registerAccount() {
                         <div class="form-group row mt-3">
                             <label class="col-3 col-form-label text-end" for="passwordConfirm">确认密码</label>
                             <div class="col-9">
-                                <input @input="handlePasswordConfirmChanged" :class="['form-control', isPasswordConfirmError() ? 'is-invalid' : '']" id="passwordConfirm"
-                                    type="password" v-model="registerInfo.passwordConfirm">
+                                <input @input="handlePasswordConfirmChanged"
+                                    :class="['form-control', isPasswordConfirmError() ? 'is-invalid' : '']"
+                                    id="passwordConfirm" type="password" v-model="registerInfo.passwordConfirm">
                                 <span class="invalid-feedback">{{ errorMsg.passwordConfirm }}</span>
                             </div>
                         </div>
                         <!-- 用户协议 -->
                         <div class="form-group row mt-3 justify-content-end">
                             <div class="col-9">
-                                <input @input="handleAgreementChanged" type="checkbox" v-model="registerInfo.agreement" :class="['custom-control-input', isAgreementError() ? 'is-invalid' : '']" id="agreement">
+                                <input @input="handleAgreementChanged" type="checkbox" v-model="registerInfo.agreement"
+                                    :class="['custom-control-input', isAgreementError() ? 'is-invalid' : '']"
+                                    id="agreement">
                                 <label class="custom-control-label ms-2" for="agreement">
                                     同意
-                                    <a class="primary-link no-underline" href="https://in.m.jd.com/help/app/register_info.html" target="_blank">
+                                    <a class="primary-link no-underline"
+                                        href="https://in.m.jd.com/help/app/register_info.html" target="_blank">
                                         《用户隐私协议》
                                     </a>
                                 </label>
@@ -247,6 +323,8 @@ async function registerAccount() {
                 </div>
             </div>
         </div>
+        <Cropper :fileArgs="cropState.imageFile" v-if="cropState.showCropper" @onCancel="cropState.onCancel"
+            @onConfirm="cropState.onConfirm"></Cropper>
     </div>
 </template>
 <style scoped>
