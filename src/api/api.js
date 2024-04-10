@@ -95,16 +95,96 @@ const api = {
         const formData = new FormData();
         formData.append('file', file);
         const rsp = await axiosInstance.post('/order-account/upload', formData, {
-        headers: {
-            'Content-Type': 'multipart/form-data'
-        }
+            headers: {
+                'Content-Type': 'multipart/form-data'
+            }
         });
         // console.log('上传结果', rsp.data);
         if (rsp.data.code == 200) {
             return fileHost + rsp.data.data;
         }
         return null;
-    }
+    },
+    // 添加商品分类
+    async addGoodsSpec(name, sort) {
+        const formData = new FormData();
+        formData.append('name', name);
+        formData.append('sort', Number(sort));
+        const response = await axiosInstance.post('/order-goods-specs/add', formData, {
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            }
+        });
+        return response.data;
+    },
+    // 删除商品分类
+    async deleteGoodsSpec(specId) {
+        const formData = new FormData();
+        const response = await axiosInstance.delete('/order-goods-specs/' + specId, formData, {
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            }
+        });
+        return response.data;
+    },
+    // 修改商品分类信息
+    async editGoodsSpec(id, name, sort) {
+        const formData = new FormData();
+        formData.append('specsId', Number(id));
+        formData.append('name', name);
+        formData.append('sort', Number(sort));
+        const response = await axiosInstance.put('/order-goods-specs/edit', formData, {
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            }
+        });
+        return response.data;
+    },
+    // 拉取商品分类数据
+    async getGoodsSpecs() {
+        const response = await axiosInstance.get('/order-goods-specs/list', {
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        });
+        return response.data;
+    },
+    // 拉取商铺信息
+    async getStoreInfo() {
+        const response = await axiosInstance.get('/order-store/info', {
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        });
+        return response.data;
+    },
+    // 修改商铺信息
+    async editStoreInfo(name, imageUrl) {
+        const formData = new FormData();
+        if (name != null && name != '') {
+            formData.append('name', name);
+        }
+        if (imageUrl != null && imageUrl != '') {
+            formData.append('imagePath', imageUrl);
+        }
+        const response = await axiosInstance.put('/order-store/edit', formData, {
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            }
+        });
+        return response.data;
+    },
+    // 修改商铺营业状态
+    async udpateStoreStatus(isOnline) {
+        const formData = new FormData();
+        formData.append('status', isOnline ? 1 : 0);
+        const response = await axiosInstance.post('/order-store/status', formData, {
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            }
+        });
+        return response.data;
+    },
 };
 
 export default api;

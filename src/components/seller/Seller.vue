@@ -1,25 +1,28 @@
 <script setup>
-
+import SideNav from '@/components/common/SideNav.vue';
+// 定义导航列表数据
+const sideNavItems = [
+    {
+        label: '商铺管理', to: '/seller/store', checkActive: (routePath) => {
+            return routePath == '/seller' || routePath.includes('/seller/store');
+        },
+    },
+    { label: '分类管理', to: '/seller/specs', },
+    { label: '商品管理', to: '/seller/goods', },
+    { label: '订单管理', to: '/seller/order', },
+    { label: '账号管理', to: '/seller/account', },
+]
 </script>
 <template>
     <div class="root-1-container">
         <div class="container">
-            <div class="row" style="margin-top: 20px;">
-                <div class="col-3">
-                    <ul>
-                        <li><router-link to="/seller/store">商铺管理</router-link></li>
-                        <li><router-link to="/seller/specs">分类管理</router-link></li>
-                        <li><router-link to="/seller/goods">商品管理</router-link></li>
-                        <li><router-link to="/seller/order">订单管理（商户）</router-link></li>
-                        <li><router-link to="/seller/account">账号管理</router-link></li>
-                    </ul>
-                </div>
-                <div class="col-9">
+            <div class="d-flex mt-4">
+                <SideNav class="flex-shrink-0" :items="sideNavItems"></SideNav>
+                <div class="flex-grow-1">
                     <router-view></router-view>
                 </div>
             </div>
         </div>
     </div>
 </template>
-<style scoped>
-</style>
+<style scoped></style>
