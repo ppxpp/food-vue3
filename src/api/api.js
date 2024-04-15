@@ -3,7 +3,7 @@ import { useUserStore } from '@/store/userStore';
 
 // 创建axios实例
 const axiosInstance = axios.create({
-    baseURL: 'http://114.132.175.147:7040', // 设置基本URL
+    baseURL: 'http://114.132.175.147:8100', // 设置基本URL
     timeout: 5000 // 设置请求超时时间
 });
 
@@ -91,7 +91,7 @@ const api = {
 
     async uploadFile(file) {
         // 文件服务器地址
-        const fileHost = 'http://139.199.220.137:7013';
+        const fileHost = 'http://114.132.175.147:8081';
         const formData = new FormData();
         formData.append('file', file);
         const rsp = await axiosInstance.post('/order-account/upload', formData, {
