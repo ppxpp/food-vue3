@@ -185,6 +185,57 @@ const api = {
         });
         return response.data;
     },
+    // 增加商品
+    async addGoods(specId, name, sort, price, imageUrl, status) {
+        const formData = new FormData();
+        formData.append('name', name);
+        formData.append('sort', Number(sort));
+        formData.append('price', price);
+        formData.append('imagePath', imageUrl);
+        formData.append('sale', Number(status));
+        formData.append('specsId', Number(specId));
+        const response = await axiosInstance.post('order-goods/add', formData, {
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            }
+        });
+        return response.data;
+    },
+    // 删除商品
+    async deleteGoods(goodsId) {
+        const formData = new FormData();
+        const response = await axiosInstance.delete('/order-goods/' + goodsId, formData, {
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            }
+        });
+        return response.data;
+    },
+    // 修改商品
+    async editGoods(goodsId, name, sort, price, imageUrl, status) {
+        const formData = new FormData();
+        formData.append('goodsId', Number(goodsId));
+        formData.append('name', name);
+        formData.append('sort', Number(sort));
+        formData.append('price', price);
+        formData.append('imagePath', imageUrl);
+        formData.append('sale', Number(status));
+        const response = await axiosInstance.put('/order-goods/edit', formData, {
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            }
+        });
+        return response.data;
+    },
+    // 拉取商品列表
+    async getGoodsList(specId) {
+        const response = await axiosInstance.get('/order-goods/list?specsId=' + specId, {
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        });
+        return response.data;
+    },
 };
 
 export default api;
