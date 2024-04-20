@@ -200,8 +200,8 @@ async function deleteGoods(goods) {
                 :disabled="curtSpec == null">添加商品</button>
         </div>
         <!-- 有分类数据，但改分类无商品数据的空内容展示 -->
-        <EmptyView v-if="goodsList.length == 0" content="此分类暂无商品"></EmptyView>
-        <div v-if="goodsList.length > 0">
+        <EmptyView v-if="goodsList == null || goodsList.length == 0" content="此分类暂无商品"></EmptyView>
+        <div v-if="goodsList != null && goodsList.length > 0">
             <!-- 商品列表数据 -->
             <table class="goods-table table table-sm table-hover table-bordered text-center mt-3">
                 <thead>
