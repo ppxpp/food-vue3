@@ -236,6 +236,33 @@ const api = {
         });
         return response.data;
     },
+    // 拉取店铺商品数据
+    async getStoreList() {
+        const response = await axiosInstance.get('/order-store/list', {
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        });
+        return response.data;
+    }, 
+    // 根据店铺id拉取店铺信息
+    async getStoreInfoByStoreId(storeId) {
+        const response = await axiosInstance.get('/order-store/' + storeId, {
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        });
+        return response.data;
+    },
+    // 获取指定商铺内的商品数据
+    async getGoodsListInStore(storeId) {
+        const response = await axiosInstance.get('/order-store/goods?storeId=' + storeId, {
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        });
+        return response.data;
+    },
 };
 
 export default api;
