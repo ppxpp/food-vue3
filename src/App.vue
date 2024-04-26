@@ -1,11 +1,9 @@
 <script setup>
-import Header from '@/components/common/Header.vue';
 
 </script>
 
 <template>
-  <Header></Header>
-  <router-view></router-view>
+  <div>点餐系统路由导航模板工程</div>
 </template>
 
 <style scoped>

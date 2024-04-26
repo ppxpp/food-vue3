@@ -4,7 +4,7 @@ import { useRouter } from 'vue-router';
 
 const router = useRouter();
 
-
+// 模拟登录过程
 function login() {
     const avatarUrl = 'http://img.duoziwang.com/2021/01/1618559294140348.jpg';
     userStore.login('张三', avatarUrl);
