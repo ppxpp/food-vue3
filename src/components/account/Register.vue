@@ -6,5 +6,4 @@
         <router-link to="/login">去登录</router-link>
     </div>
 </template>
-<style scoped>
-</style>
+<style scoped></style>
