@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router';
 import api from '@/api/api';
 import LoadingView from '@/components/common/LoadingView.vue';
 import EmptyView from '@/components/common/EmptyView.vue';
+import ShoppingCart from '@/components/customer/ShoppingCart.vue';
 
 const route = useRoute();
 // 页面状态: loading->加载中，content->数据展示,empty->空数据
@@ -12,6 +13,7 @@ const storeId = route.params.storeId;
 
 const storeInfo = ref({});
 const specList = ref([]);
+const shoppingCartComponent = ref(null);
 
 
 onMounted(() => {
@@ -49,6 +51,10 @@ async function loadData() {
     pageStatus.value = specList.value.length > 0 ? 'content' : 'empty';
 }
 
+async function addToShoppingCart(goods) {
+    shoppingCartComponent.value.adjustGoodsToShoppingCart(goods.id, 1);
+}
+
 </script>
 <template>
     <LoadingView v-if="pageStatus == 'loading'"></LoadingView>
@@ -76,7 +82,7 @@ async function loadData() {
                                     ￥{{ goods.price }}
                                 </div>
                                 <div class="flex-grow-1"></div>
-                                <div class="ic-cart" title="加入购物车">
+                                <div @click="addToShoppingCart(goods)" class="ic-cart" title="加入购物车">
                                     <i class="bi bi-cart3"></i>
                                 </div>
                             </div>
@@ -86,6 +92,7 @@ async function loadData() {
                 </div>
             </div>
         </div>
+        <ShoppingCart ref="shoppingCartComponent"></ShoppingCart>
     </div>
 </template>
 <style scoped>

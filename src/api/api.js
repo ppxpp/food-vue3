@@ -244,7 +244,7 @@ const api = {
             }
         });
         return response.data;
-    }, 
+    },
     // 根据店铺id拉取店铺信息
     async getStoreInfoByStoreId(storeId) {
         const response = await axiosInstance.get('/order-store/' + storeId, {
@@ -259,6 +259,47 @@ const api = {
         const response = await axiosInstance.get('/order-store/goods?storeId=' + storeId, {
             headers: {
                 'Content-Type': 'application/json',
+            }
+        });
+        return response.data;
+    },
+    // 获取指定商铺内的购物车数据
+    async getCartContentInStore(storeId) {
+        const response = await axiosInstance.get('/order-cart/list?storeId=' + storeId, {
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        });
+        return response.data;
+    },
+    // 往购物车添加商品
+    async addGoodsToShoppingCart(goodsId, count) {
+        const formData = new FormData();
+        formData.append('goodsId', Number(goodsId));
+        formData.append('number', Number(count));
+        const response = await axiosInstance.post('/order-cart/add', formData, {
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            }
+        });
+        return response.data;
+    },
+    // 从购物车删除商品
+    async deleteGoodsFromShoppingCart(cartId) {
+        const formData = new FormData();
+        const response = await axiosInstance.delete('/order-cart/' + cartId, formData, {
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            }
+        });
+        return response.data;
+    },
+    // 清空指定商店的购物车
+    async clearShoppingCart(storeId) {
+        const formData = new FormData();
+        const response = await axiosInstance.delete('/order-cart/all/' + storeId, formData, {
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
             }
         });
         return response.data;
