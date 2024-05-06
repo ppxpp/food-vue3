@@ -94,7 +94,7 @@ function createOrder() {
             </button>
         </div>
         <div ref="cartContentDiv" id="cart-content"
-            :class="['cart-content overflow-scroll', isCartContentDivExpanded ? 'expand' : '']">
+            :class="['cart-content overflow-auto', isCartContentDivExpanded ? 'expand' : '']">
             <div v-for="goods in shoppingCart" :key="goods.cartId" class="d-flex p-1 border border-bottom ">
                 <img style="width:50px; height: 50px; border-radius: 2px;" :src="goods.image">
                 <div style="margin-left: 8px; margin-right: 8px; flex-grow: 1;">
