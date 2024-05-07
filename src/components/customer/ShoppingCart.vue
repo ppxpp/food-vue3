@@ -9,6 +9,7 @@ import { useRoute, useRouter } from 'vue-router';
 import ConfirmView from "@/components/common/ConfirmView.vue";
 
 const route = useRoute();
+const router = useRouter();
 const cartContentDiv = ref(null)
 const isCartContentDivExpanded = ref(true);
 const storeId = route.params.storeId;
@@ -76,8 +77,16 @@ function showClearShoppingcartDialog() {
     }
 }
 
-function createOrder() {
-    console.log('准备创建订单')
+async function createOrder() {
+    // 创建订单
+    const rsp = await api.createStoreOrder(storeId);
+    if (rsp.code != 200) {
+        return;
+    }
+    // 清空商铺购物车
+    await api.clearShoppingCart(storeId);
+    // 跳转到订单页面
+    router.push('/order');
 }
 
 </script>

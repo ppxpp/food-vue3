@@ -304,6 +304,57 @@ const api = {
         });
         return response.data;
     },
+    // 在商店内创建订单
+    async createStoreOrder(storeId) {
+        const formData = new FormData();
+        formData.append('storeId', Number(storeId));
+        const response = await axiosInstance.post('/order-record/create', formData, {
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            }
+        });
+        return response.data;
+    },
+    // 拉取顾客的订单列表
+    async getCustomerOrderList() {
+        const response = await axiosInstance.get('/order-record/list', {
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        });
+        return response.data;
+    },
+    // 支付订单
+    async payOrder(orderId) {
+        const formData = new FormData();
+        formData.append('recordId', Number(orderId));
+        const response = await axiosInstance.post('/order-record/pay', formData, {
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            }
+        });
+        return response.data;
+    },
+    // 拉取商铺的订单列表
+    async getSellerOrderList() {
+        const response = await axiosInstance.get('/order-record/store/list', {
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        });
+        return response.data;
+    },
+    // 完成订单上菜
+    async deliverOrder(recordId) {
+        const formData = new FormData();
+        formData.append('recordId', Number(recordId));
+        const response = await axiosInstance.post('/order-record/done', formData, {
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            }
+        });
+        return response.data;
+    },
 };
 
 export default api;
