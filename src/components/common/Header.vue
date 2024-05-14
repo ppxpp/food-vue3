@@ -11,24 +11,82 @@ function logout() {
 
 </script>
 <template>
-    <div class="header">
-        <div v-if="!userStore.hasLogin()">
-            <router-link to="/login">登录</router-link>
-            /
-            <router-link to="/register">注册</router-link>
-        </div>
-        <div v-else>
-            <img :src="userStore.avatarUrl()" alt="头像" style="width: 30px; height: 30px;"/>
-            {{ userStore.username() }}
-            <button @click="logout">退出</button>
+    <!-- 根容器，撑满屏幕宽度 -->
+    <div class="container-fluid header-bg header-shadow">
+        <!-- 二级容器 -->
+        <div class="container">
+            <!-- 使用align-items-center使容器内元素垂直居中，此时需要指定容器的高度 -->
+            <div class="row align-items-center" style="height: 50px;">
+                <div class="col-4">
+                    <!-- ①：Header左侧区域：补充导航按钮 -->
+                    <router-link to="/" class="header-menu">首页</router-link>
+                </div>
+                <div class="col-6 offset-2 d-flex justify-content-end">
+                    <!-- ②：Header右侧区域：此处需要补充登录退出，头像用户名显示相关的UI控件 -->
+                    <!-- 我们使用v-if指令来控制“登录”“注册”按钮的可见性 -->
+                    <div v-if="!userStore.hasLogin()" style="color: var(--menu-text-color);">
+                        <router-link to="/login" class="header-menu">登录</router-link>
+                        /
+                        <router-link to="/register" class="header-menu">注册</router-link>
+                    </div>
+                    <!-- v-else配合上文的v-if指令，实现“用户头像，用户名以及退出按钮”UI的可见性 -->
+                    <div v-else class="d-flex align-items-center">
+                        <router-link to="/account" class="header-menu">
+                            <div class="d-flex align-items-center ">
+                                <img class="avatar-img rounded-circle" :src="userStore.avatarUrl()" alt="头像" />
+                                <div class="ms-2">{{ userStore.username() }}</div>
+                            </div>
+                        </router-link>
+                        <button class="logout-btn" @click="logout">退出</button>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </template>
 <style scoped>
-.header {
-    border: solid 1px red;
-    height: 50px;
-    display: flex;
-    align-items: center;
+.header-bg {
+    background-color: var(--primary-color);
+}
+
+.header-shadow {
+    z-index: 99;
+    /**保证阴影不被底部的元素覆盖 */
+    box-shadow: 0px 8px 6px -6px rgba(255, 255, 255, 1);
+}
+
+.header-menu {
+    color: var(--menu-text-color);
+    text-wrap: nowrap;
+    /** 禁止换行 */
+    text-decoration: none;
+}
+
+.header-menu:hover {
+    color: var(--menu-text-color-hover);
+}
+
+.avatar-img {
+    width: 35px;
+    height: 35px;
+}
+
+.logout-btn {
+    background: none;
+    border: 1px solid #0000001f;
+    background-color: #0000001f;
+    border-radius: 3px;
+    color: var(--menu-text-color);
+    height: 26px;
+    padding-left: 15px;
+    padding-right: 15px;
+    margin-left: 10px;
+    font-size: 15px;
+    text-wrap: nowrap;
+}
+
+.logout-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
 }
 </style>

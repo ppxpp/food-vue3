@@ -1,0 +1,18 @@
+:root {
+    /** 项目主题色，用于Header组件背景，选中太文字背景等 */
+    --primary-color: #f63440;
+    /** 文字菜单的字体颜色 */
+    --menu-text-color: #ffffffd0;
+    /** 文字菜单在光标选中时的字体颜色 */
+    --menu-text-color-hover: #ffffff;
+}
+
+/* 一级页面根容器 */
+.root-1-container {
+    /* 按需填充剩余空间 */
+    flex-grow: 1;
+    /* 防止flex元素在没有内容时收缩 */
+    min-height: 0;
+    /* 如果需要内容可滚动 */
+    overflow-y: auto;
+}
