@@ -1,8 +1,9 @@
 :root {
-    /** 项目主题色，用于Header组件背景，选中太文字背景等 */
-    --primary-color: #f63440;
+    /** 项目主题色，用于Header组件背景，选中态文字背景等 */
+    --primary-color: #f63440; 
+    --primary-color-fade: #f63440e7; 
     /** 文字菜单的字体颜色 */
-    --menu-text-color: #ffffffd0;
+    --menu-text-color: #ffffffd0; 
     /** 文字菜单在光标选中时的字体颜色 */
     --menu-text-color-hover: #ffffff;
 }
@@ -15,4 +16,40 @@
     min-height: 0;
     /* 如果需要内容可滚动 */
     overflow-y: auto;
+}
+
+/* 定义全局的复选框样式 */
+input[type="checkbox"] {
+    accent-color: var(--primary-color-fade);
+}
+
+/* 定义全局的单选框样式 */
+input[type="radio"] {
+    accent-color: var(--primary-color-fade);
+}
+
+/* 定义全局按钮样式：确认按钮，同意按钮等 */
+.primary-button {
+    background-color: var(--primary-color-fade);
+    color: white;
+    border-radius: 3px;
+    border-style: none;
+}
+
+.primary-button:hover {
+    background-color: var(--primary-color);
+}
+
+/* 定义全局可跳转文字的样式 */
+.primary-link {
+    color: var(--primary-color-fade);
+}
+
+.primary-link:hover {
+    color: var(--primary-color);
+}
+
+/* 设置a标签无下划线的样式 */
+a.no-underline {
+    text-decoration: none;
 }

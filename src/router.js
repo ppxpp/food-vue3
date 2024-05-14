@@ -1,4 +1,5 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
+import { useUserStore } from '@/store/userStore';
 import userStore from '@/store/loginMock.js';
 import Login from '@/components/account/Login.vue';
 import Register from '@/components/account/Register.vue';
@@ -30,8 +31,11 @@ const router = createRouter({
 router.beforeEach((to, from, next) => {
    console.log('toPath = ', to.path);
    // 暂时屏蔽导航守
-   const toPath = to.path;
-   const hasLogin = userStore.hasLogin();
+   const userStore = useUserStore();
+    const toPath = to.path;
+    const hasLogin = userStore.isLogin;
+    const isCustomer = userStore.isCustomer;
+    const isSeller = !isCustomer;
    if (toPath == '/login' || toPath == '/register') {
       if (hasLogin) {
          next('/');

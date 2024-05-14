@@ -1,8 +1,10 @@
 <script setup>
-import userStore from '@/store/loginMock.js';
 import { useRouter } from 'vue-router';
+import { useUserStore } from '@/store/userStore';
 
 const router = useRouter();
+const userStore = useUserStore();
+
 
 function logout() {
     userStore.logout();
@@ -24,7 +26,7 @@ function logout() {
                 <div class="col-6 offset-2 d-flex justify-content-end">
                     <!-- ②：Header右侧区域：此处需要补充登录退出，头像用户名显示相关的UI控件 -->
                     <!-- 我们使用v-if指令来控制“登录”“注册”按钮的可见性 -->
-                    <div v-if="!userStore.hasLogin()" style="color: var(--menu-text-color);">
+                    <div v-if="!userStore.isLogin" style="color: var(--menu-text-color);">
                         <router-link to="/login" class="header-menu">登录</router-link>
                         /
                         <router-link to="/register" class="header-menu">注册</router-link>
@@ -33,8 +35,8 @@ function logout() {
                     <div v-else class="d-flex align-items-center">
                         <router-link to="/account" class="header-menu">
                             <div class="d-flex align-items-center ">
-                                <img class="avatar-img rounded-circle" :src="userStore.avatarUrl()" alt="头像" />
-                                <div class="ms-2">{{ userStore.username() }}</div>
+                                <img class="avatar-img rounded-circle" :src="userStore.avatarUrl" alt="头像" />
+                                <div class="ms-2">{{ userStore.username }}</div>
                             </div>
                         </router-link>
                         <button class="logout-btn" @click="logout">退出</button>
