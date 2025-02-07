@@ -3,7 +3,7 @@ import { useUserStore } from '@/store/userStore';
 
 // 创建axios实例
 const axiosInstance = axios.create({
-    baseURL: 'http://114.132.175.147:8100', // 设置基本URL
+    baseURL: 'http://114.132.175.147:8200', // 设置基本URL
     timeout: 5000 // 设置请求超时时间
 });
 
