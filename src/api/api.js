@@ -3,7 +3,7 @@ import { useUserStore } from '@/store/userStore';
 
 // 创建axios实例
 const axiosInstance = axios.create({
-    baseURL: 'http://food8100.sziit.top', // 设置基本URL
+    baseURL: 'http://food1.api.sziit.top', // 设置基本URL
     timeout: 5000 // 设置请求超时时间
 });
 
