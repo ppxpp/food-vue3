@@ -91,17 +91,16 @@ const api = {
 
     async uploadFile(file) {
         // 文件服务器地址
-        const fileHost = 'http://114.132.175.147:8081';
         const formData = new FormData();
         formData.append('file', file);
-        const rsp = await axiosInstance.post('/order-account/upload', formData, {
+        const rsp = await axiosInstance.post('/order-account/upload_v2', formData, {
             headers: {
                 'Content-Type': 'multipart/form-data'
             }
         });
-        // console.log('上传结果', rsp.data);
-        if (rsp.data.code == 200) {
-            return fileHost + rsp.data.data;
+        // console.log('上传结果', rsp.data, ", url = ", rsp.data.data.url);
+        if (rsp.data.code === 200) {
+            return rsp.data.data.url;
         }
         return null;
     },
