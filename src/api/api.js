@@ -1,9 +1,9 @@
 import axios from 'axios';
 import { useUserStore } from '@/store/userStore';
-
+const apiHost = import.meta.env.VITE_API_HOST
 // 创建axios实例
 const axiosInstance = axios.create({
-    baseURL: 'http://food1.api.sziit.top', // 设置基本URL
+    baseURL: apiHost, // 设置基本URL
     timeout: 5000 // 设置请求超时时间
 });
 
