@@ -61,7 +61,7 @@ async function addToShoppingCart(goods) {
     <EmptyView content="此店铺暂无数据" v-if="pageStatus == 'empty'"></EmptyView>
     <div v-if="pageStatus == 'content'">
         <div>
-            <a href="/store" class="no-underline" style="color:#000000e0">所有店铺</a> >> {{ storeInfo.name }}
+          <router-link to="/store" class="no-underline" style="color:#000000e0">所有店铺</router-link> >> {{ storeInfo.name }}
         </div>
         <div class="mb-5">
             <div v-for="spec in specList" :key="spec.specsId">

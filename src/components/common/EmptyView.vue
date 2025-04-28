@@ -5,7 +5,7 @@ const props = defineProps({
 </script>
 <template>
     <div class="text-center">
-        <img src="/empty_content.png" style="width: 300px; height: 300px;">
+        <img src="/empty_content.png" style="width: 300px; height: 300px;" alt="">
         <div>{{ props.content }}</div>
     </div>
 </template>
